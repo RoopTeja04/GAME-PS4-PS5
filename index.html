@@ -1,452 +1,395 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Game P4 & P5</title>
-<meta name="claude:search" content="Animated website for a PS4 and PS5 gaming zone and gaming products store. Visitors browse setups, desktops, GPUs, tables and mice, watch game intro reels and send an enquiry by WhatsApp or email. Dark neon gaming landing page.">
+<meta name="claude:search" content="Five-page animated gaming store website for PS4 and PS5 consoles, gaming PCs, accessories and game discs. Visitors browse products with prices, read buying guides, view games and setup photos, and send an enquiry. Dark purple design.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
 <style>
-/* layout: hero with living setup scene > ticker > product grid > reels player > photo strip > contact */
-:root{color-scheme:dark;--bg:#0d0b1f;--panel:#181433;--line:#2f2960;--fg:#f2f0ff;--mute:#a9a4cf;--amber:#ffb02e;--cyan:#38d6ff;--pink:#ff4f8b;--green:#4be3a0;--ink:#160f02;--disp:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;--body:"Manrope",ui-sans-serif,system-ui,sans-serif}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--body)}
-h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0;text-wrap:balance}
-h2{font-size:clamp(1.9rem,4.5vw,3rem)}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-section{padding-block:72px}
-.lead{color:var(--mute);max-width:56ch;margin-top:12px}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px;flex-wrap:wrap}
-.brand{font:700 1.2rem var(--disp);text-decoration:none}
-.brand b{color:var(--amber)}
-.links{display:flex;gap:18px;font-weight:600;font-size:.9rem}
-.links a{text-decoration:none;color:var(--mute)}
-.links a:hover{color:var(--fg)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 .95rem var(--disp);padding:12px 20px;border:1px solid var(--line);background:var(--panel);color:var(--fg);text-decoration:none;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:transform .2s,filter .2s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.18)}
-.btn.main{background:var(--amber);border-color:var(--amber);color:var(--ink)}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.hero{position:relative;overflow:hidden}
-#grid{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:32px;align-items:center;padding-block:64px 80px}
-.hero .wrap>*{min-width:0}
-h1{font-size:clamp(2.6rem,6.5vw,4.6rem)}
-h1 span{display:block;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-h1 span:nth-child(2){animation-delay:.12s;color:var(--amber)}
-h1 span:nth-child(3){animation-delay:.24s}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-@keyframes rise{from{transform:translateY(40px);opacity:0}}
-.scene{width:100%;height:auto;display:block;border:1px solid var(--line);box-shadow:0 20px 70px #6a3df055}
-.float{animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-9px)}}
-.ticker{border-block:1px solid var(--line);background:var(--panel);overflow:hidden;white-space:nowrap;font:600 1rem var(--disp)}
-.ticker div{display:inline-block;padding-block:12px;animation:slide 30s linear infinite}
-.ticker span{margin-right:40px}
-.ticker i{font-style:normal;color:var(--amber);margin-right:40px}
-@keyframes slide{to{transform:translateX(-50%)}}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-block:28px 20px}
-.filters button{font:600 .9rem var(--disp);background:none;color:var(--mute);border:1px solid var(--line);padding:8px 16px;cursor:pointer}
-.filters button[aria-pressed=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.cards>.card{flex:0 0 calc(25% - 12px)}
-.card{--c:var(--cyan);min-width:0;background:var(--panel);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-8px);border-color:var(--c)}
-.pic{overflow:hidden;aspect-ratio:4/3;margin:-16px -16px 4px}
-.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.card:hover .pic img{transform:scale(1.09)}
-.card h3{font-size:1.2rem}
-.card p{color:var(--mute);font-size:.9rem;flex:1}
-.card button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--bg)}
-.player{display:grid;grid-template-columns:2.2fr 1fr;gap:16px;margin-top:28px}
-.player>*{min-width:0}
-.screen{position:relative;border:1px solid var(--line);background:#07060f;aspect-ratio:16/9;max-width:100%}
-.screen canvas,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bar{display:flex;gap:12px;align-items:center;margin-top:10px}
-.track{flex:1;height:5px;background:var(--line)}
-.track div{height:100%;width:0;background:var(--amber)}
-.bar button{font:600 .85rem var(--disp);background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:7px 14px;cursor:pointer;min-width:74px}
-.list{display:flex;flex-direction:column;gap:10px}
-.list button{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--fg);padding:14px;cursor:pointer;font:600 1rem var(--disp)}
-.list small{display:block;font:400 .82rem var(--body);color:var(--mute)}
-.list button[aria-current=true]{border-color:var(--amber);background:#2a2140}
-.strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:28px;padding-bottom:40px}
-@media(max-width:700px){.strip{grid-template-columns:minmax(0,1fr)}}
-figure{margin:0;border:1px solid var(--line);background:var(--panel)}
-.frame{aspect-ratio:4/3;overflow:hidden}
-.frame>*{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.2)}
-figcaption{padding:12px 14px;font:600 .95rem var(--disp);display:flex;justify-content:space-between;gap:8px}
-figcaption small{font:400 .8rem var(--body);color:var(--mute)}
-.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:32px}
-.contact>*{min-width:0}
-form{display:grid;gap:12px;background:var(--panel);border:1px solid var(--line);padding:22px}
-label{font-weight:700;font-size:.85rem;display:grid;gap:5px}
-input,select,textarea{width:100%;font:400 1rem var(--body);background:var(--bg);color:var(--fg);border:1px solid var(--line);padding:11px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.direct{display:grid;gap:10px;margin-top:24px}
-.direct div{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px;overflow-wrap:anywhere}
-#note{color:var(--green);min-height:1.6em;font-size:.9rem}
-footer{border-top:1px solid var(--line);padding-block:24px;color:var(--mute);font-size:.85rem}
-.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
-@media(max-width:940px){.cards>.card{flex-basis:calc(50% - 8px)}.hero .wrap,.player,.contact{grid-template-columns:1fr}}
-@media(max-width:560px){.cards>.card{flex-basis:100%}.links{width:100%;justify-content:space-between;gap:8px}section{padding-block:52px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-block:24px 14px;padding-bottom:6px}
-.tabs button{flex:none;font:600 .88rem var(--disp);background:none;color:var(--mute);border:1px solid var(--line);padding:8px 14px;cursor:pointer}
-.tabs button[aria-current=true]{background:var(--amber);border-color:var(--amber);color:var(--ink)}
-.slides{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-.slide{min-width:0;display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
-.slide>*{min-width:0}
-.slide img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.slide.on img{animation:zoom 1s ease both}
-.slide.on .txt>*{animation:rise .6s ease both}
-.slide.on .txt>:nth-child(2){animation-delay:.1s}.slide.on .txt>:nth-child(3){animation-delay:.2s}.slide.on .txt>:nth-child(4){animation-delay:.3s}
-@keyframes zoom{from{transform:scale(1.15);opacity:.3}}
-.slide .pic2{overflow:hidden;align-self:stretch;display:grid;align-items:center}
-.txt{padding:28px;display:grid;gap:14px;justify-items:start}
-.txt h3{font-size:clamp(1.5rem,3vw,2.1rem)}
-.txt p{color:var(--mute)}
-.txt ul{margin:0;padding-left:18px;display:grid;gap:6px}
-.txt li::marker{color:var(--amber)}
-.txt button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--ink)}
-.slidebar{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap;font:600 .95rem var(--disp)}
-@media(max-width:800px){.slide{grid-template-columns:1fr;align-content:start}.txt{padding:20px}}
-.tray{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--panel);border-top:2px solid var(--amber);font:600 1rem var(--disp);animation:rise .3s ease both}
-#note a{display:inline-flex;margin-top:8px}
-body.has-picks{padding-bottom:90px}
-#showcase.pinned{padding:0}
-.pinned .pin{position:sticky;top:var(--hh);height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));display:flex;flex-direction:column;justify-content:center;padding-block:12px}
-body.has-picks .pinned .pin{padding-bottom:84px}
-.pinned .pin>*{flex:none;min-width:0}
-.pinned .slides{flex:0 1 560px;min-height:0}
-.pinned .slide{position:absolute;inset:0;background:var(--panel)}
-#showcase:not(.pinned) .tabs,#showcase:not(.pinned) .slidebar{display:none}
-.pinned .slide{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
-.pinned .slide .pic2{display:block;height:100%;min-height:0}
-.pinned .slide img{height:100%;aspect-ratio:auto;animation:none;will-change:transform}
-.pinned .slide.on .txt>*{animation:none}
-.pinned h2{font-size:clamp(1.4rem,3.5vw,2.4rem)}
-.pinned .tabs{margin-block:12px}
-@media(max-width:800px){.pinned .slide{grid-template-rows:minmax(0,1fr) auto}.pinned .lead{display:none}.pinned .txt{padding:14px;gap:8px;font-size:.88rem;line-height:1.45}.pinned .txt h3{font-size:1.25rem}.pinned .txt .btn{padding:9px 16px}}
-#games.pinned{padding:0}
-.pinned .player{margin-top:14px;align-items:start}
-@media(min-width:941px){.pinned .player{grid-template-columns:minmax(0,calc((100svh - var(--hh) - 260px)*16/9)) minmax(280px,1fr)}}
-@media(max-width:940px){.pinned .player{gap:10px}.pinned .list{gap:6px}.pinned .list button{padding:8px 12px;font-size:.9rem;line-height:1.3}.pinned .list small{font-size:.75rem}}
-#photos.pinned{padding:0}
-.pinned .strip{display:block;position:relative;flex:0 1 620px;min-height:0;overflow:hidden;margin:14px auto 0;padding:0;width:100%;max-width:max(320px,calc((100svh - var(--hh) - 200px)*1.5))}
-.strip figure{border-radius:18px;overflow:hidden}
-.pinned figure{position:absolute;left:0;right:0;height:calc(100% - 70px);display:flex;flex-direction:column;translate:none;transform-origin:top center;box-shadow:0 -10px 30px #0009}
-.pinned .frame{flex:1;min-height:0;aspect-ratio:auto}
-@media(max-width:700px){.pinned .strip{flex-basis:330px}}
+/* layout: sticky nav, five hash-routed pages matching the owner's mockup: home, products, guide, games, gallery+contact */
+:root{color-scheme:dark;--bg:#0b0a17;--panel:#14122a;--panel2:#1c1838;--line:#2c2752;--fg:#f4f2ff;--mute:#aaa5cc;--vio:#7c3aed;--vio2:#a855f7;--lil:#c4a1ff;--green:#22c55e;--white:#fff;--font:"Sora",ui-sans-serif,system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--font)}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.5rem,3.2vw,2.2rem)}h3{font-size:1.05rem}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+button,input,textarea{font-family:var(--font)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mute{color:var(--mute)}.lil{color:var(--lil)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#0b0a17ee;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:40}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.brand svg{width:34px;height:24px;fill:var(--vio2);filter:drop-shadow(0 0 8px var(--vio))}
+.links{display:flex;gap:26px;font-weight:600;font-size:.85rem;order:2}
+.links a{padding:6px 0;border-bottom:2px solid transparent;color:var(--mute);white-space:nowrap;transition:color .2s,border-color .2s}
+.links a:hover,.links a[aria-current=page]{color:var(--fg);border-color:var(--vio2)}
+.nav>.btn{order:3}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--vio2);border-radius:9px;background:transparent;color:var(--fg);font:600 .86rem var(--font);padding:11px 20px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px #7c3aed66}
+.btn.fill{background:linear-gradient(100deg,var(--vio),var(--vio2));border-color:transparent;color:var(--white)}
+.btn.fill::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff5,transparent);animation:shine 3.5s ease-in-out infinite}
+@keyframes shine{60%,100%{left:130%}}
+.btn.sm{padding:7px 12px;font-size:.76rem}
+.btn[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#04210f}
+:focus-visible{outline:2px solid var(--lil);outline-offset:2px}
+.view{animation:in .5s ease both;min-height:70vh}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:in .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+.banner{position:relative;overflow:hidden;background:linear-gradient(110deg,#14102e,#2a1560);border-bottom:1px solid var(--line)}
+.banner .art{position:absolute;top:0;bottom:0;right:0;width:58%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%);overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;animation:ken 14s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+.banner .wrap{position:relative;padding-block:46px;min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.banner p{max-width:44ch}.banner h1{font-size:clamp(1.8rem,4vw,2.8rem);max-width:16ch}
+.hero .wrap{min-height:470px;gap:16px}.hero h1{font-size:clamp(2.3rem,5.6vw,4.2rem);max-width:none}
+.hero h1 b{background:linear-gradient(90deg,var(--lil),var(--vio2),var(--lil));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 4s linear infinite}
+@keyframes flow{to{background-position:200%}}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.brands{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-block:24px;font-weight:800;font-size:1.15rem;letter-spacing:.14em;color:var(--mute)}
+.brands span{animation:pulse 4s ease-in-out infinite;animation-delay:calc(var(--i)*.5s)}
+@keyframes pulse{50%{color:var(--white);text-shadow:0 0 14px var(--vio2)}}
+.sec{padding-block:34px 56px}
+.grid{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:transform .3s,border-color .3s,box-shadow .3s;text-align:left;color:var(--fg)}
+.card:hover{transform:translateY(-8px);border-color:var(--vio2);box-shadow:0 18px 36px #7c3aed55}
+.card .ph{aspect-ratio:4/3;overflow:hidden}
+.card .ph .cover,.sheet .im .cover{height:100%;width:100%;aspect-ratio:auto}.ph .cover svg,.sheet .im .cover svg{height:64%;width:auto}.sheet .im .cover{min-height:240px}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.12) translateY(-3%)}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .bd p{color:var(--mute);font-size:.8rem;flex:1}
+.tag{align-self:flex-start;background:var(--vio);color:var(--white);border-radius:6px;padding:1px 9px;font-size:.68rem;font-weight:600}
+.price{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;margin-top:6px}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:30px;padding:9px 18px;font:600 .8rem var(--font);cursor:pointer;transition:.2s}
+.chips button[aria-pressed=true]{background:linear-gradient(100deg,var(--vio),var(--vio2));color:var(--white);border-color:transparent}
+input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--fg);padding:11px 13px;font-size:.9rem}
+#search{max-width:260px;border-radius:30px}
+.guides button{cursor:pointer;align-items:center;text-align:center;padding:20px 12px;gap:6px;font-family:var(--font)}
+.guides button[aria-pressed=true]{border-color:var(--vio2);background:linear-gradient(180deg,#3b1d7a,var(--panel))}
+.guides svg{width:38px;height:38px;stroke:var(--vio2);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.guides small{color:var(--mute)}
+.panel{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;align-items:center}
+.panel>*{min-width:0}
+.panel .ph{border-radius:12px;overflow:hidden;aspect-ratio:1/1}.panel .ph img{width:100%;height:100%;object-fit:cover}
+ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+ul.ticks li{padding-left:28px;position:relative}
+ul.ticks li::before{content:"\2713";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:5px;background:var(--green);color:#04210f;font-weight:800;font-size:.72rem;display:grid;place-items:center}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.stack{display:grid;gap:40px;margin-top:26px;padding-bottom:20px}
+.stack article{position:sticky;top:calc(var(--hh,70px) + 12px + var(--i)*9px);display:grid;grid-template-columns:1fr 1.1fr;height:min(420px,calc(100vh - var(--hh,70px) - 110px));min-height:320px;background:var(--panel2);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 -12px 30px #0009}
+.stack article>div{min-width:0;min-height:0}
+.stack .tx{padding:26px;display:flex;flex-direction:column;justify-content:center;gap:12px;align-items:flex-start}
+.stack .im{overflow:hidden}.stack .im img{width:100%;height:100%;object-fit:cover;scale:1.18}
+.cover{aspect-ratio:3/4;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--a),#0b0a17 85%);display:flex;flex-direction:column;justify-content:space-between;padding:10px;color:#fff}
+.cover::before{content:"";position:absolute;inset:-40%;background:repeating-linear-gradient(115deg,transparent 0 26px,#ffffff14 26px 30px);animation:drift 9s linear infinite}
+@keyframes drift{to{transform:translate(64px,30px)}}
+.cover>*{position:relative}.cover small{background:#fff;color:#0b0a17;font-weight:800;border-radius:4px;padding:1px 8px;align-self:flex-start}
+.cover svg{width:62%;margin:auto;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(3deg)}}
+.cover strong{font-size:clamp(1rem,1.7vw,1.35rem);line-height:1.1;text-transform:uppercase;text-align:center;text-shadow:0 3px 12px #000}
+.gc{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:start}.gc>*{min-width:0}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.shots button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:1/1;background:var(--panel);cursor:pointer;transition:transform .3s,box-shadow .3s}
+.shots button:hover{transform:scale(1.04);box-shadow:0 0 26px var(--vio)}
+.shots img{width:100%;height:100%;object-fit:cover;scale:1.14}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+label{font-size:.78rem;font-weight:600;display:grid;gap:5px}
+.info{display:grid;gap:8px;font-size:.88rem;border-top:1px solid var(--line);padding-top:14px;overflow-wrap:anywhere}
+.wa{background:var(--green);border-color:var(--green);color:#04210f}
+footer{border-top:1px solid var(--line);background:#09081a}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:26px;font-size:.82rem;color:var(--mute)}
+footer .row{gap:18px}
+.tray{position:fixed;inset:auto 0 0;z-index:35;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--panel2);border-top:2px solid var(--vio2);font-weight:600;animation:in .3s ease both}
+body.has-picks{padding-bottom:88px}
+.modal{position:fixed;inset:0;z-index:50;background:#05040ccc;display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet{width:min(900px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--vio2);border-radius:18px;display:grid;grid-template-columns:1fr 1.15fr;animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both}
+.sheet>*{min-width:0}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.sheet .tx{padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;justify-content:center}
+.sheet .im{overflow:hidden;min-height:240px;display:grid}.sheet .im img{width:100%;height:100%;object-fit:cover}
+.sheet canvas{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+@media(max-width:940px){.grid,.grid.five,.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.gc,.panel{grid-template-columns:minmax(0,1fr)}.links{order:4;width:100%;justify-content:space-between;gap:12px;overflow-x:auto}}
+@media(max-width:620px){
+ .banner .art{width:100%;opacity:.45;-webkit-mask-image:none;mask-image:none}
+ .hero .art{position:relative;height:300px;opacity:1;width:100%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+ .hero .wrap{min-height:0;padding-top:4px}
+ .grid,.grid.five,.grid.three{gap:10px}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .links{font-size:.72rem;gap:8px}.nav .brand{font-size:1rem}
+ .stack article{grid-template-columns:minmax(0,1fr);grid-template-rows:150px minmax(0,1fr);height:min(480px,calc(100vh - var(--hh,100px) - 60px));min-height:420px}
+ .stack .im{order:-1}.stack .tx{padding:16px;gap:8px;font-size:.84rem;justify-content:flex-start}
+ .sheet{grid-template-columns:minmax(0,1fr)}.sheet .im{min-height:0;height:220px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* match the owner's mockup */
+body{background:#0d0c1c}
+.hero{background:radial-gradient(60% 90% at 70% 40%,#2b1566 0%,transparent 70%),#0d0c1c;border:0}
+.hero .wrap{min-height:430px;gap:14px}.hero h1{font-size:clamp(2.2rem,4.8vw,3.6rem)}.hero p.lil{font-size:1.15rem}
+.hero .art{width:56%}
+.brands{justify-content:space-around;padding-block:18px;color:#f4f2ff}
+#home-cats{padding-top:18px}
+.cat{background:#141626;text-align:left}
+.cat .ph{aspect-ratio:5/4;display:grid;place-items:center;padding:10px 10px 0}
+.cat .ph img{object-fit:contain;-webkit-mask-image:radial-gradient(ellipse farthest-side,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse farthest-side,#000 72%,transparent 100%)}
+.cat .bd{gap:2px}.cat h3{font-size:1.1rem}
+.cat .sub{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.78rem;color:var(--mute)}
+.cat .sub b{color:var(--fg);font-size:1rem;transition:translate .2s}.cat:hover .sub b{translate:5px 0}
+#plist .ph{aspect-ratio:16/10;position:relative;background:#181b2b}
+#plist .ph img{object-fit:cover}
+#plist .ph img[src^="img/p/"]{object-fit:contain;object-position:50% 100%}
+#plist .tag{position:relative;margin-top:-22px}
+/* game disc case */
+.case{display:flex;flex-direction:column;width:100%;border:3px solid #cfd6ee;border-radius:8px;overflow:hidden;background:#0b0a17;box-shadow:0 10px 24px #0008}
+.case>i{background:#f4f6ff;color:#0b0a17;font:800 .72rem var(--font);font-style:normal;letter-spacing:.12em;padding:2px 8px}
+.case .cover{aspect-ratio:4/5}.case .cover small{display:none}.case .cover{justify-content:flex-end}
+#mlist .card{padding:8px 8px 0}#mlist .bd{padding:10px 4px 12px}#mlist .bd .btn{width:100%}
+.ph .case{width:52%;height:auto}.ph .case .cover{height:auto;aspect-ratio:4/5;width:100%}.ph .case strong{font-size:.72rem}.ph .case .cover svg{height:auto;width:56%}
+#plist .ph .case{position:absolute;left:31%;top:6%;width:38%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>*{min-width:0}
+.info{grid-template-columns:1.3fr 1fr;align-items:center}.info>div{display:grid;gap:6px;min-width:0}
+@media(max-width:620px){.two,.info{grid-template-columns:minmax(0,1fr)}.hero .art{width:100%}.hero .wrap{min-height:0}}
+/* category cards, as in the owner's close-up */
+#cats .cat{background:linear-gradient(180deg,#141624,#131422);border-color:#292a45;border-radius:14px}
+#cats .cat .ph{aspect-ratio:164/118;padding:0;background:#141624}
+#cats .cat .ph img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 85%,transparent)}
+#cats .cat .ph .case{width:46%}
+#cats .cat .bd{padding:6px 18px 18px;flex:0}#cats .cat h3{font-size:clamp(1rem,1.8vw,1.35rem)}
+#cats .cat .sub{font-size:clamp(.66rem,1vw,.8rem)}
+@media(max-width:620px){#cats .cat .bd{padding:4px 10px 12px}}
+/* logo row: see-through frosted band that melts into the banner above */
+.brands{position:relative;z-index:2;max-width:none;margin-top:-84px;padding-block:38px 24px}
+.brands::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,#2a175c59 55%,#0d0c1c00);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(transparent,#000 48%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 48%,#000 80%,transparent)}
+@media(max-width:620px){.hero .wrap{padding-bottom:90px}}
+/* page links sit to the right, beside the quote button */
+.links{margin-left:auto}
+.nav>.btn{margin-left:14px}
+@media(max-width:940px){.links{margin-left:0;justify-content:flex-start}.links a:first-child{margin-left:auto}.nav>.btn{margin-left:auto}}
+/* hero tall enough to show the whole photo */
+@media(min-width:621px){
+ .hero .wrap{min-height:clamp(480px,min(50vw,100vh - 90px),660px)}
+ .hero .art{width:auto;max-width:64%;aspect-ratio:908/896;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}
+}
+.hero .art img{object-position:60% 0;animation:none}
+@media(max-width:620px){.hero .art{height:auto;aspect-ratio:908/896}}
+.brands{align-items:center;justify-content:space-around;gap:22px 30px;padding-block:24px}
+.brands img{height:var(--h);width:auto;animation:logo 4s ease-in-out infinite;animation-delay:calc(var(--i)*.5s);transition:transform .25s}
+.brands img:hover{transform:scale(1.15)}
+@keyframes logo{0%,100%{filter:none;opacity:.85}50%{filter:drop-shadow(0 0 10px var(--vio2));opacity:1}}
+@media(max-width:620px){.brands img{height:calc(var(--h)*.75)}}
 </style>
 
-<header><nav class="wrap">
-  <a class="brand" href="#top">GAME <b>P4 &amp; P5</b></a>
-  <div class="links"><a href="#products">Products</a><a href="#showcase">Showcase</a><a href="#games">Games</a><a href="#photos">Gallery</a><a href="#contact">Contact</a></div>
-</nav></header>
+<header><div class="wrap nav">
+ <a class="brand" href="#home"><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M9 2h16c6 0 9 12 8 17s-6 4-9-2H10c-3 6-8 7-9 2S3 2 9 2zM9 6v3H6v3h3v3h3v-3h3V9h-3V6zm15 1a2 2 0 100 4 2 2 0 000-4zm-3 5a2 2 0 100 4 2 2 0 000-4z"/></svg>Game P4 &amp; P5</a>
+ <nav class="links" aria-label="Pages"><a href="#home">Home</a><a href="#products">Products</a><a href="#guide">Guide</a><a href="#games">Games</a><a href="#gallery">Gallery &amp; Contact</a></nav>
+ <button class="btn fill" type="button" data-go="quote">Get a Quote</button>
+</div></header>
 
-<main id="top">
-<div class="hero"><canvas id="grid" aria-hidden="true"></canvas><div class="wrap">
-  <div>
-    <h1><span>Play it.</span><span>PS4 &amp; PS5.</span><span>Build yours.</span></h1>
-    <p class="lead">Console gaming setups, gaming desktops, graphics cards, tables and mice. Pick what you want and message us.</p>
-    <div class="cta"><a class="btn main" href="#products">See products</a><a class="btn" href="#contact">Contact us</a></div>
-  </div>
-  <div class="float" id="heroScene"></div>
-</div></div>
+<main>
+<div class="view" data-view="home">
+ <section class="banner hero"><canvas id="dust" aria-hidden="true"></canvas><div class="art"><img src="img/p/hero.jpg" alt="Gamer with a headset playing at a desktop"></div>
+  <div class="wrap">
+   <p class="lil rise" style="--i:0"><strong>Game P4 &amp; P5</strong></p>
+   <h1 class="rise" style="--i:1">Next-Gen Gaming<br>For True <b>Gamers</b></h1>
+   <p class="rise" style="--i:2">PS4, PS5, gaming PCs, accessories and the hottest game discs. All in one place.</p>
+   <div class="row rise" style="--i:3"><a class="btn fill" href="#products">Explore Products &#8594;</a><a class="btn" href="#guide">Build Your Setup</a></div>
+  </div></section>
+ <div class="wrap brands"><img src="img/logos/playstation.svg" alt="PlayStation" style="--i:0;--h:38px"><img src="img/logos/ps4.svg" alt="PS4" style="--i:1;--h:32px"><img src="img/logos/ps5.svg" alt="PS5" style="--i:2;--h:32px"><img src="img/logos/xbox.svg" alt="Xbox" style="--i:3;--h:34px"><img src="img/logos/nvidia.svg" alt="NVIDIA" style="--i:4;--h:34px"><img src="img/logos/amd.svg" alt="AMD" style="--i:5;--h:28px"></div>
+ <section class="wrap sec" id="home-cats"><h2><span class="lil">Shop by</span> Category</h2><p class="mute">Find everything you need for your perfect gaming setup.</p><div class="grid" id="cats"></div></section>
+</div>
 
-<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+<div class="view" data-view="products" hidden>
+ <section class="banner"><div class="art par"><img src="img/p/pbanner.jpg" alt=""></div><div class="wrap"><h1>Gaming Products</h1><p class="mute">Premium consoles, gaming PCs, accessories and more.</p></div></section>
+ <section class="wrap sec"><div class="bar"><div class="chips" id="pchips"></div><input id="search" type="search" placeholder="Search products..." aria-label="Search products"></div>
+  <div class="grid three" id="plist"></div><p class="mute" id="pnone" hidden>No product matches. Send us a message and we'll check.</p></section>
+</div>
 
-<section id="products"><div class="wrap">
-  <h2 class="reveal">Gear for your setup</h2>
-  <p class="lead">Add items to your enquiry and we'll reply with price and availability.</p>
-  <div class="filters" id="filters"></div>
-  <div class="cards" id="cards"></div>
-</div></section>
+<div class="view" data-view="guide" hidden>
+ <section class="banner"><div class="art par"><img src="img/p/gbanner.jpg" alt=""></div><div class="wrap"><h1>Product Guide &amp; Buying Advice</h1><p class="mute">Comparisons and setup tips to help you choose.</p></div></section>
+ <section class="wrap sec"><div class="grid guides" id="gcards" style="margin-top:0"></div>
+  <div class="panel"><div class="ph"><img src="img/p/room.jpg" alt="Gaming desk with monitor, PC and chair"></div><div id="gbody" style="display:grid;gap:14px"></div></div>
+  <h2 style="margin-top:54px">Products explained</h2><p class="mute">Scroll down and the cards stack one over another.</p><div class="stack" id="stack"></div></section>
+</div>
 
-<section id="showcase"><div class="wrap pin">
-  <h2>Products explained</h2>
-  <p class="lead">Scroll down to slide through each item and what to check before you buy.</p>
-  <div class="tabs" id="tabs"></div>
-  <div class="slides" id="slides" tabindex="0" aria-label="Product slides"></div>
-  <div class="slidebar"><span id="count"></span></div>
-</div></section>
+<div class="view" data-view="games" hidden>
+ <section class="banner"><div class="art par"><img src="img/p/g5.jpg" alt=""></div><div class="wrap"><h1>Games Collection</h1><p class="mute">Popular football, wrestling and action games for PS4 and PS5.</p></div></section>
+ <section class="wrap sec"><div class="chips" id="mchips"></div><div class="grid five" id="mlist"></div><p class="mute" id="mnone" hidden style="margin-top:20px">Ask us which titles we have in this category.</p></section>
+</div>
 
-<section id="games"><div class="wrap pin">
-  <h2>Game intros</h2>
-  <p class="lead">Scroll down to slide from one title to the next, or pick one from the list.</p>
-  <div class="player">
-    <div>
-      <div class="screen"><canvas id="reel" width="960" height="540" role="img" aria-label="Animated game introduction"></canvas><video id="clip" controls muted playsinline hidden></video></div>
-      <div class="bar"><button id="play" type="button">Pause</button><div class="track"><div id="prog"></div></div><a id="trailer" class="btn" target="_blank" rel="noopener">Find trailer</a></div>
-    </div>
-    <div class="list" id="list"></div>
-  </div>
-</div></section>
-
-<section id="photos"><div class="wrap pin">
-  <h2>Inside the zone</h2>
-  <p class="lead">Setups, live gaming, tables and hardware.</p>
-  <div class="strip" id="strip"></div>
-</div></section>
-
-<section id="contact"><div class="wrap contact">
-  <div>
-    <h2 class="reveal">Contact us</h2>
-    <p class="lead">Fill in the form, then send it by WhatsApp or email.</p>
-    <div class="direct">
-      <div><span>WhatsApp: <b id="waText"></b></span><button class="btn" type="button" data-copy="wa">Copy</button></div>
-      <div><span>Email: <b id="mailText"></b></span><button class="btn" type="button" data-copy="mail">Copy</button></div>
-    </div>
-  </div>
-  <form id="form">
-    <label for="name">Your name<input id="name" autocomplete="name" required></label>
-    <label for="phone">Phone number<input id="phone" type="tel" autocomplete="tel"></label>
-    <label for="topic">About<select id="topic"><option>Product price</option><option>Gaming session booking</option><option>Custom PC build</option><option>Something else</option></select></label>
-    <label for="msg">Message<textarea id="msg" rows="4"></textarea></label>
-    <p id="picked" class="lead" style="margin:0"></p>
-    <div class="row"><button class="btn main" type="submit" value="wa">Send on WhatsApp</button><button class="btn" type="submit" value="mail">Send by email</button></div>
-    <p id="note" role="status"></p>
+<div class="view" data-view="gallery" hidden>
+ <section class="wrap sec gc">
+  <div><h1 style="font-size:clamp(1.6rem,3vw,2.3rem)">Our Gaming Setups Gallery</h1><p class="mute">Setup ideas for consoles and PC builds. Tap a picture for details.</p><div class="shots" id="shots"></div></div>
+  <form class="box" id="form"><h2>Get in Touch</h2><p class="mute">Need a custom build or a product quote? Send us a message.</p>
+   <div class="two"><label for="name">Your Name *<input id="name" autocomplete="name" required placeholder="Enter your name"></label>
+   <label for="email">Email Address *<input id="email" type="email" autocomplete="email" required placeholder="Enter your email"></label></div>
+   <label for="msg">Message *<textarea id="msg" rows="4" placeholder="Tell us what you need (PS5, custom PC, game disc...)"></textarea></label>
+   <p class="mute" id="picked"></p>
+   <button class="btn fill" type="submit" value="mail">Send Enquiry</button>
+   <p id="note" role="status" style="color:var(--green)"></p>
+   <div class="info"><div><span>Phone: <b id="waText"></b></span><span>Email: <b id="mailText"></b></span><span>Hyderabad, Telangana, India</span></div><button class="btn wa" type="submit" value="wa">Chat on WhatsApp</button></div>
   </form>
-</div></section>
+ </section>
+</div>
 </main>
-<div class="tray" id="tray" hidden><span id="trayText" role="status"></span><button class="btn main" type="button" id="traySend">Send enquiry &#8594;</button></div>
-<footer><div class="wrap">Game P4 &amp; P5. Game names belong to their publishers.</div></footer>
+
+<footer><div class="wrap"><span>Game P4 &amp; P5. Your gaming partner.</span><nav class="row"><a href="#home">Home</a><a href="#products">Products</a><a href="#guide">Guide</a><a href="#games">Games</a><a href="#gallery">Gallery &amp; Contact</a></nav><span>Game and brand names belong to their owners.</span></div></footer>
+<div class="tray" id="tray" hidden><span id="trayText" role="status"></span><button class="btn fill" type="button" data-go="quote">Send enquiry &#8594;</button></div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Details"><div class="sheet"><div class="im" id="mimg"></div><div class="tx" id="mtx"></div></div></div>
 
 <script>
 /* ===== EDIT THESE ===== */
-const CONFIG={
-  whatsapp:"",   // digits with country code, e.g. "91XXXXXXXXXX"
-  email:"",      // your email address
-  photos:{},     // e.g. {0:"photos/setup.jpg"}  (0-5, same order as the gallery)
-  clips:{}       // e.g. {0:"videos/cod.mp4"}    (0-2, same order as the game list)
-};
+const CONFIG={whatsapp:"",   // digits with country code
+              email:""};     // your email address
 const $=id=>document.getElementById(id);
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const li=a=>`<ul class="ticks">${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
 
-$("heroScene").innerHTML='<img class="scene" src="img/player.jpg" width="960" height="720" alt="3D render of a player with headphones at a gaming setup">';
-const words=["PS5 SETUPS","PS4 SETUPS","GAMING DESKTOPS","GRAPHICS CARDS","PROCESSORS","GAMING TABLES","GAMING MICE"];
-const t=words.map(w=>`<span>${w}</span><i>//</i>`).join("");$("tick").innerHTML=t+t;
-
-/* products */
-const products=[
- ["PS5 setup","Consoles","ps5","Console, screen, controllers and seating.","--cyan"],
- ["PS4 setup","Consoles","ps4","A lower cost station for two players.","--pink"],
- ["Gaming PC","PC parts","pc","Ready built or made to your budget.","--amber"],
- ["Processor (CPU)","PC parts","cpu","Chips matched to your motherboard and games.","--green"],
- ["Graphics card (GPU)","PC parts","gpu","For smoother frame rates and higher settings.","--pink"],
- ["Gaming chair","Furniture","chair","Back support for long sessions.","--amber"],
- ["Gaming table","Furniture","table","Room for monitor, console and cables.","--cyan"],
- ["Gaming mouse","Accessories","mouse","Wired and wireless options.","--cyan"],
- ["Gaming keyboard","Accessories","keyboard","Mechanical and membrane keys.","--pink"],
- ["Gaming headset","Accessories","headset","Game sound and voice chat.","--green"],
- ["Joysticks","Accessories","joystick","Controllers and arcade sticks.","--pink"],
- ["Extra cables","Accessories","cables","HDMI, USB charging, LAN and power.","--amber"],
- ["Game discs","Games","disc","EA SPORTS FC, WWE, Call of Duty and more.","--green"]
+/* products: name, group, image, short line, price, explanation, tips */
+const P=[
+["PlayStation 5 (PS5)","Consoles","img/p/ps5.jpg","Next-gen gaming with ray tracing and ultra-fast SSD.","₹54,990","Sony's current console, with faster loading and higher performance than PS4.",["Choose the disc edition to play game discs","Check storage if you install many games"]],
+["PlayStation 4 (PS4)","Consoles","img/p/ps4.jpg","Reliable performance with a huge game library.","₹29,990","A budget friendly console with years of games available.",["PS5-only games will not run on it","Ask about the controller and cables included"]],
+["Gaming PC (Custom Build)","Gaming PCs","img/p/pc.jpg","High-performance PC for gaming and streaming.","₹79,990","A desktop built around your budget and the games you play.",["Tell us your games and budget","An SSD makes loading much faster"]],
+["DualSense Controller","Accessories","img/p/pad.jpg","Wireless controller with haptic feedback.","₹5,990","The PS5 controller, with haptic feedback and adaptive triggers.",["Charges by USB-C","A second one lets two people play"]],
+["Gaming Headset","Accessories","img/p/headset.jpg","Surround sound with a microphone.","₹3,490","Hear direction clearly and talk to your team.",["A 3.5mm headset plugs into the controller","Most Bluetooth headphones don't pair with PS4 or PS5"]],
+["EA SPORTS FC 26 (PS5)","Game Discs","g:0","Football with real clubs and players.","₹4,999","Football to play alone, with friends or online.",["Match the disc to your console","A disc needs a disc drive"]],
+["Processor (CPU)","Gaming PCs","img/cpu.jpg","Matched to your motherboard and games.",null,"The chip that runs the game logic. It must match the motherboard.",["Check the socket type","Balance it with the graphics card"]],
+["Graphics Card (GPU)","Gaming PCs","img/gpu.jpg","Smoother frame rates and higher settings.",null,"The part that draws your game.",["Check it fits your case","Check your power supply"]],
+["Gaming Chair","Accessories","img/chair.jpg","Back support for long sessions.",null,"A high back and armrests for comfort in long matches.",["Check the weight limit","Adjustable height helps it fit your desk"]],
+["Gaming Table","Accessories","img/table.jpg","Room for monitor, console and cables.",null,"A wide desk for your screen, console and accessories.",["Measure your space","Plan the cable route"]],
+["Gaming Mouse","Accessories","img/mouse.jpg","Wired and wireless options.",null,"A light, accurate mouse for quick aiming on PC.",["Pick a size that fits your hand","On consoles it works only in supported games"]],
+["Gaming Keyboard","Accessories","img/keyboard.jpg","Mechanical and membrane keys.",null,"Fast, firm keys with backlighting.",["Compact sizes leave mouse room","On consoles it works only in supported games"]],
+["Extra Cables","Accessories","img/cables.jpg","HDMI, USB charging, LAN and power.",null,"Spares and longer leads for console, PC and screen.",["HDMI 2.1 gets the most from a PS5","DualShock 4 charges by Micro USB"]]
 ];
-const pics={ps5:"console",ps4:"console2",pc:"tower",cpu:"cpu",gpu:"gpu",table:"table",mouse:"mouse",disc:"discs",chair:"chair",keyboard:"keyboard",headset:"headset",joystick:"joystick",cables:"cables"};
+/* games: name, group, platforms, colour, icon, intro */
+const ball='<circle cx="50" cy="50" r="34"/><path d="M50 34l15 11-6 18H41l-6-18zM50 34V16M65 45l18-7M59 63l11 16M41 63L30 79M35 45L17 38"/>';
+const ring='<path d="M10 80h80M20 80V30M80 80V30M20 38h60M20 52h60M20 66h60"/><path d="M42 24l8-12 8 12z"/>';
+const aim='<circle cx="50" cy="50" r="28"/><circle cx="50" cy="50" r="8"/><path d="M50 10v24M50 66v24M10 50h24M66 50h24"/>';
+const city='<path d="M10 86V46h18v40M28 86V22h24v64M52 86V56h16v30M68 86V34h22v52M6 86h88"/>';
+const G=[
+["EA SPORTS FC 26","Football Games","PS5 / PS4","#15803d",ball,"Pick your club and play head to head."],
+["WWE 2K25","WWE Games","PS5 / PS4","#b91c1c",ring,"Step into the ring with WWE superstars."],
+["EA SPORTS FC 25","Football Games","PS5 / PS4","#0e7490",ball,"Club football at a lower price than newer editions."],
+["Grand Theft Auto V","Action","PS5 / PS4","#c2410c",city,"An open city to explore, with a story and online play."],
+["Call of Duty: Modern Warfare III","Action","PS5 / PS4","#7f1d1d",aim,"Fast first-person action with multiplayer."],
+["EA SPORTS FC 27","Football Games","PS5 / PS4","#6d28d9",ball,"The newest edition of the football series."],
+["Call of Duty: Modern Warfare 4","Action","PS5","#a16207",aim,"Campaign, Multiplayer and DMZ."],
+["Call of Duty: Black Ops 7","Action","PS5 / PS4","#9d174d",aim,"Squad up with friends."]
+];
+const cover=g=>`<div class="cover" style="--a:${g[3]}"><small>${g[2]}</small><svg viewBox="0 0 100 100" aria-hidden="true">${g[4]}</svg><strong>${g[0]}</strong></div>`;
+
+const disc=g=>`<div class="case"><i>${g[2]}</i>${cover(g)}</div>`;
+
+/* enquiry list */
 const picks=new Set();
-function showPicks(){$("tray").hidden=!picks.size;document.body.classList.toggle("has-picks",picks.size>0);$("trayText").textContent=picks.size+(picks.size===1?" item":" items")+" in your enquiry";$("picked").textContent=picks.size?"In your enquiry: "+[...picks].join(", "):"No products added yet."}
-$("cards").innerHTML=products.map(([n,c,k,d,col])=>`<article class="card reveal" data-cat="${c}" style="--c:var(${col})"><div class="pic"><img src="img/${pics[k]}.jpg" width="960" height="720" alt="${n}, 3D render"></div><h3>${n}</h3><p>${d}</p><button class="btn" type="button" aria-pressed="false" data-name="${n}">Add to enquiry</button></article>`).join("");
-function toggle(n){const on=!picks.has(n);on?picks.add(n):picks.delete(n);
- document.querySelectorAll("[data-name]").forEach(b=>{if(b.dataset.name!==n)return;b.setAttribute("aria-pressed",on);b.textContent=on?"Added \u2713":"Add to enquiry"});showPicks()}
-$("cards").onclick=e=>{const b=e.target.closest("button");if(b)toggle(b.dataset.name)};
-["All",...new Set(products.map(p=>p[1]))].forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.setAttribute("aria-pressed",!i);b.onclick=()=>{[...$("filters").children].forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll(".card").forEach(k=>k.hidden=c!=="All"&&k.dataset.cat!==c)};$("filters").append(b)});
-showPicks();
-$("traySend").onclick=()=>{$("contact").scrollIntoView({behavior:calm?"auto":"smooth"});$("name").focus({preventScroll:true})};
-new IntersectionObserver(e=>$("tray").style.visibility=e[0].isIntersecting?"hidden":"").observe($("form"));
+function paint(){document.querySelectorAll("[data-add]").forEach(b=>{const on=picks.has(b.dataset.add);b.setAttribute("aria-pressed",on);b.textContent=on?"Added ✓":"Add to enquiry"});
+ $("tray").hidden=!picks.size||location.hash==="#gallery";document.body.classList.toggle("has-picks",!$("tray").hidden);
+ $("trayText").textContent=picks.size+(picks.size===1?" item":" items")+" in your enquiry";
+ $("picked").textContent=picks.size?"In your enquiry: "+[...picks].join(", "):""}
+const addBtn=n=>`<button class="btn fill sm" type="button" data-add="${n}" aria-pressed="false">Add to enquiry</button>`;
 
-/* gallery */
-const shots=[["PS5 game setup","setup"],["Live gaming","player"],["Gaming tables","table"],["Mouse and keyboard","mouse"],["Desktop and CPU","tower"],["GPU builds","gpu"]];
-$("strip").innerHTML=shots.map(([n,f],i)=>`<figure><div class="frame"><img src="${CONFIG.photos[i]||"img/"+f+".jpg"}" alt="${n}"></div><figcaption>${n}${CONFIG.photos[i]?"":"<small>3D render</small>"}</figcaption></figure>`).join("");
-/* product slides: tab, title, image, enquiry name, explanation, points */
-const slides=[
- ["Chairs","Gaming chairs","chair","Gaming chair","A gaming chair has a high back and armrests, so you can sit through long matches more comfortably.",["Check the weight limit and seat width","Adjustable height and armrests help it fit your desk","Mesh feels cooler than leather finish in hot weather"]],
- ["Gaming PC","Gaming PCs","tower","Gaming PC","A desktop built to run games. The processor, graphics card, memory and storage decide how well it plays.",["Tell us your budget and the games you play","An SSD makes games load much faster","A good power supply leaves room to upgrade"]],
- ["FC 25","EA SPORTS FC 25","fc","FC 25 disc","Football with real clubs and players, to play alone, with friends on one console or online. FC 27 is the newest edition.",["Available for both PS4 and PS5","Buy the version that matches your console","A disc needs a console with a disc drive"]],
- ["WWE","WWE 2K games","wwe","WWE disc","Wrestling with WWE superstars, with one-on-one and multi-player matches.",["WWE 2K26 is on PS5, not PS4","PS4 owners can choose WWE 2K25","A disc needs a console with a disc drive"]],
- ["Joysticks","Joysticks and controllers","joystick","Joysticks","Gamepads suit most games. An arcade stick with large buttons suits fighting games.",["PS5 games need a PS5 compatible controller","A second controller lets two people play","Check the stick and buttons before buying"]],
- ["Headsets","Gaming headsets","headset","Gaming headset","Hear footsteps and direction clearly, and talk to your team through the microphone.",["A 3.5mm headset plugs into the controller","Wireless ones usually need their own USB receiver","Most Bluetooth headphones don't pair with PS4 or PS5"]],
- ["Mouse","Gaming mouse","mouse","Gaming mouse","A light, accurate mouse for quick aiming on PC, with extra buttons for shortcuts.",["Wired is simple, wireless is tidier","Choose a size that fits your hand","On PS4 and PS5 it works only in games that support it"]],
- ["Keyboard","Gaming keyboard","keyboard","Gaming keyboard","Fast, firm keys with backlighting. Mechanical keys give a clear click and last well.",["Compact sizes leave more room for the mouse","Ask to try the key switches","On PS4 and PS5 it works only in games that support it"]],
- ["Cables","Extra cables","cables","Extra cables","Spares and longer leads for your console, PC and screen.",["HDMI 2.1 gets the most from a PS5","DualSense charges by USB-C, DualShock 4 by Micro USB","A LAN cable gives steadier online play"]]
+/* home categories */
+$("cats").innerHTML=[["Consoles","PS4, PS5 & More","img/p/cat_console2.jpg"],["Gaming PCs","High-Performance Builds","img/p/cat_pc2.jpg"],["Accessories","Headsets, Controllers & More","img/p/cat_acc2.jpg"],["Game Discs","Football, Wrestling & More","g"]].map(([n,d,src],i)=>`<a class="card cat rise" style="--i:${i}" href="#products" data-cat="${n}"><div class="ph">${src==="g"?disc(G[0]):`<img src="${src}" alt="">`}</div><div class="bd"><h3>${n}</h3><div class="sub"><span>${d}</span><b aria-hidden="true">&#8594;</b></div></div></a>`).join("");
+
+/* products page */
+let pcat="All Products";
+const thumb=p=>p[2].startsWith("g:")?disc(G[+p[2].slice(2)]):`<img src="${p[2]}" alt="${p[0]}" loading="lazy">`;
+$("plist").innerHTML=P.map((p,i)=>`<article class="card rise" style="--i:${i%6}" data-i="${i}"><div class="ph">${thumb(p)}</div><div class="bd"><span class="tag">${p[1]}</span><h3>${p[0]}</h3><p>${p[3]}</p><div class="price"><span>${p[4]||"Ask for price"}</span><button class="btn fill sm" type="button" data-view-p="${i}">View Details &#8594;</button></div></div></article>`).join("");
+function filterP(){const q=$("search").value.trim().toLowerCase();let n=0;
+ document.querySelectorAll("#plist .card").forEach(c=>{const p=P[c.dataset.i],ok=(pcat==="All Products"||p[1]===pcat)&&(p[0]+" "+p[3]).toLowerCase().includes(q);c.hidden=!ok;n+=ok});
+ $("pnone").hidden=n>0;[...$("pchips").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===pcat))}
+const chips=(id,list,fn)=>list.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",!i);b.onclick=()=>fn(t,b);$(id).append(b)});
+chips("pchips",["All Products","Consoles","Gaming PCs","Accessories","Game Discs"],t=>{pcat=t;filterP()});
+$("search").oninput=filterP;
+
+/* guide page */
+const guides=[
+["Console Guide","Choose between PS4 and PS5",'<path d="M7 7h10a5 5 0 015 6c-.3 4-3 6-5 2H7c-2 4-5 2-5-2a5 5 0 015-6zM7 9v4M5 11h4M16 10h.1M18 12h.1"/>',"PS4 vs PS5: Which One Should You Buy?","Both are good consoles, built for different needs.",["PS5: latest games, higher performance, up to 4K","PS4: more affordable, large game library","Choose PS5 for long-term support","Choose PS4 for a budget console"]],
+["PC Build Guide","Build the right PC for your needs",'<path d="M3 4h18v12H3zM8 20h8M12 16v4"/>',"Building a Gaming PC","Start with the games you want to play, then set a budget.",["Graphics card first for better frame rates","16GB memory suits most games","Use an SSD for fast loading","Pick a power supply with some headroom"]],
+["Accessories Guide","Headsets, controllers and more",'<path d="M4 15v-3a8 8 0 0116 0v3M4 14h3v6H4zM17 14h3v6h-3z"/>',"Choosing Accessories","Comfort matters most for things you hold or wear.",["Try the headset for fit","PS5 games need a PS5 compatible controller","Check a keyboard or mouse works with your game","Get a spare charging cable"]],
+["Setup & Maintenance","Keep your setup running smoothly",'<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/>',"Setup and Care","A few habits keep your gear healthy.",["Leave space around consoles for air","Dust vents regularly with power off","Use a surge protector","Keep system software updated"]]
 ];
-const box=$("slides");let at=0,run=!calm,hover=false,near=false;
-box.innerHTML=slides.map(([t,h,img,n,d,pts])=>`<div class="slide"><div class="pic2"><img src="img/${img}.jpg" width="960" height="720" alt="${h}, 3D render"></div><div class="txt"><h3>${h}</h3><p>${d}</p><ul>${pts.map(p=>`<li>${p}</li>`).join("")}</ul><button class="btn" type="button" data-name="${n}" aria-pressed="false">Add to enquiry</button></div></div>`).join("");
-box.onclick=e=>{const b=e.target.closest("button");if(b)toggle(b.dataset.name)};
-function mark(i){at=i;[...box.children].forEach((x,k)=>x.classList.toggle("on",k===i));[...$("tabs").children].forEach((x,k)=>x.setAttribute("aria-current",k===i));$("count").textContent=(i+1)+" / "+slides.length;const T=$("tabs"),b=T.children[i];if(b)T.scrollTo({left:b.offsetLeft-T.offsetLeft-(T.clientWidth-b.offsetWidth)/2,behavior:"smooth"})}
-let go=i=>{};
-slides.forEach((x,i)=>{const b=document.createElement("button");b.type="button";b.textContent=x[0];b.onclick=()=>go(i);$("tabs").append(b)});
+function showGuide(i,extra=""){const g=guides[i];[...$("gcards").children].forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+ $("gbody").innerHTML=`<div class="rise" style="display:grid;gap:14px"><h2>${g[3]}</h2><p class="mute">${g[4]}</p>${li(g[5])}${extra}<div class="row">${i?'<a class="btn fill" href="#gallery">Ask us</a>':'<button class="btn fill" type="button" id="cmp">Compare Consoles</button><button class="btn" type="button" id="setup">View PS5 Setup Guide</button>'}</div></div>`;
+ if(!i){$("cmp").onclick=()=>showGuide(0,'<div class="tbl"><table><tr><th></th><th>PS4</th><th>PS5</th></tr><tr><td>Storage type</td><td>Hard drive</td><td>SSD</td></tr><tr><td>Plays</td><td>PS4 games</td><td>PS5 and most PS4 games</td></tr><tr><td>Controller</td><td>DualShock 4</td><td>DualSense</td></tr><tr><td>Top output</td><td>1080p (4K on Pro)</td><td>Up to 4K</td></tr></table></div>');
+  $("setup").onclick=()=>open_(`<img src="img/p/g4.jpg" alt="Console and controller">`,`<h2>PS5 setup guide</h2>${li(["Place the console upright or flat with space around it","Connect HDMI to the TV or monitor and then power","Pair the controller with the USB cable","Sign in, connect to the internet and update","Turn on HDR or 120Hz if your screen supports it"])}`)}}
+$("gcards").innerHTML=guides.map((g,i)=>`<button type="button" class="card rise" style="--i:${i}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true">${g[2]}</svg><h3>${g[0]}</h3><small>${g[1]}</small></button>`).join("");
+[...$("gcards").children].forEach((b,i)=>b.onclick=()=>showGuide(i));
+$("stack").innerHTML=[["Gaming chairs",8,"img/chair.jpg"],["Gaming PCs",2,"img/p/pc.jpg"],["Gaming headsets",4,"img/p/headset.jpg"],["Joysticks and controllers",3,"img/p/g6.jpg"],["Gaming mouse",10,"img/mouse.jpg"],["Gaming keyboard",11,"img/keyboard.jpg"],["Extra cables",12,"img/cables.jpg"],["Game discs",5,"img/fc.jpg"]].map(([t,k,src],i)=>`<article style="--i:${i}"><div class="tx"><h3 style="font-size:1.5rem">${t}</h3><p class="mute">${P[k][5]}</p>${li(P[k][6])}${addBtn(P[k][0])}</div><div class="im"><img class="drift" src="${src}" alt="${t}"></div></article>`).join("");
 
-/* parallax: page scroll slides the products; pictures and text move at different speeds */
-const sec=$("showcase"),pin=sec.querySelector(".pin"),head=document.querySelector("header"),hero=document.querySelector(".hero"),N=slides.length;
-let pinned=false,queued=false,hh=0;
-const travel=()=>sec.offsetHeight-pin.offsetHeight;
-function layout(){
- hh=head.offsetHeight+(parseFloat(getComputedStyle(head).top)||0);
- sec.style.setProperty("--hh",hh+"px");
- pinned=!calm&&innerHeight>=600;
- sec.classList.toggle("pinned",pinned);
- sec.style.height=pinned?(innerHeight-hh+(N-1)*innerHeight*.6)+"px":"";
- if(!pinned)box.querySelectorAll(".slide,img,.txt").forEach(x=>{x.style.transform=x.style.opacity=""});
- frame();
-}
-function frame(){
- queued=false;
- if(!calm&&scrollY<hero.offsetHeight+hh){
-  const y=scrollY;
-  $("heroScene").style.translate=`0 ${y*.22}px`;
-  hero.querySelector("h1").parentElement.style.translate=`0 ${y*.1}px`;
-  $("grid").style.translate=`0 ${y*.4}px`;
- }
- if(!pinned)return;
- const p=Math.min(1,Math.max(0,(hh-sec.getBoundingClientRect().top)/travel())),pos=p*(N-1);
- box.scrollTop=0;
- [...box.children].forEach((x,k)=>{const d=Math.max(-1,Math.min(1,k-pos)),t=x.querySelector(".txt");x.style.transform=`translateY(${(k-pos)*100}%)`;
-  x.querySelector("img").style.transform=`translateY(${-d*9}%) scale(1.2)`;
-  t.style.transform=`translateY(${d*60}px)`;t.style.opacity=1-Math.abs(d)*.8});
- const i=Math.round(pos);if(i!==at)mark(i);
-}
-go=i=>{i=Math.max(0,Math.min(N-1,i));const smooth=calm?"auto":"smooth";
- if(pinned)scrollTo({top:sec.getBoundingClientRect().top+scrollY-hh+i/(N-1)*travel(),behavior:smooth});
- else box.children[i].scrollIntoView({block:"start",behavior:smooth})};
-box.addEventListener("focusin",e=>{const k=[...box.children].indexOf(e.target.closest(".slide"));if(pinned&&k>=0&&k!==at)go(k)});
-addEventListener("scroll",()=>{if(!queued){queued=true;requestAnimationFrame(frame)}},{passive:true});
-addEventListener("resize",layout);
-mark(0);layout();
+/* games page */
+$("mlist").innerHTML=G.map((g,i)=>`<article class="card rise" style="--i:${i%5}" data-g="${g[1]}">${disc(g)}<div class="bd"><h3 style="font-size:.9rem">${g[0]}</h3><p>${g[2]}</p><button class="btn fill sm" type="button" data-game="${i}">View Game &#8594;</button></div></article>`).join("");
+chips("mchips",["All Games","Football Games","WWE Games","Action","Racing","Adventure"],(t,me)=>{let n=0;[...$("mchips").children].forEach(b=>b.setAttribute("aria-pressed",b===me));
+ document.querySelectorAll("#mlist .card").forEach(c=>{const ok=t==="All Games"||c.dataset.g===t;c.hidden=!ok;n+=ok});$("mnone").hidden=n>0});
 
-/* reels */
-const games=[
- {n:"Call of Duty: Modern Warfare 4",m:"First-person shooter. PS5.",lines:["CALL OF DUTY","MODERN WARFARE 4","Campaign, Multiplayer and DMZ","On PS5"],c:"#ffb02e",k:"aim"},
- {n:"EA SPORTS FC 27",m:"Football. PS4 and PS5.",lines:["EA SPORTS FC 27","Pick your club","Play head to head","On PS4 and PS5"],c:"#4be3a0",k:"ball"},
- {n:"Call of Duty: Black Ops 7",m:"Shooter. PS4 and PS5.",lines:["CALL OF DUTY","BLACK OPS 7","Squad up with friends","On PS4 and PS5"],c:"#ff4f8b",k:"aim"}
-];
-const cv=$("reel"),g=cv.getContext("2d"),vid=$("clip"),LEN=12;
-let cur=0,time=0,playing=!calm,last=0,seen=true,gpin=false,gpos=0;
-/* one game panel at offset dx: background drifts slower and caption faster than the panel */
-function panel(k,dy){
- const s=games[k],W=960,H=540,i=Math.min(3,Math.floor(time/3)),f=Math.min(1,(time%3)/.5);
- g.save();g.translate(0,dy);g.beginPath();g.rect(0,0,W,H);g.clip();
- g.fillStyle="#0a0818";g.fillRect(0,0,W,H);
- g.save();g.translate(0,-dy*.55);
- g.strokeStyle=s.c;g.fillStyle=s.c;g.lineWidth=2;
- if(s.k==="aim"){
-  g.globalAlpha=.25;for(let x=(time*60)%80-W;x<W*2;x+=80){g.beginPath();g.moveTo(x+160,-H);g.lineTo(x-320,H*2);g.stroke()}
-  const x=W/2+Math.sin(time*1.3)*260,y=H/2+Math.cos(time*1.7)*120;g.globalAlpha=.7;
-  for(const r of[34,70]){g.beginPath();g.arc(x,y,r,0,7);g.stroke()}
-  g.beginPath();g.moveTo(x-100,y);g.lineTo(x+100,y);g.moveTo(x,y-100);g.lineTo(x,y+100);g.stroke();
- }else{
-  g.globalAlpha=.35;g.strokeRect(40,40,W-80,H-80);g.beginPath();g.moveTo(W/2,40);g.lineTo(W/2,H-40);g.stroke();g.beginPath();g.arc(W/2,H/2,90,0,7);g.stroke();
-  g.strokeRect(40,150,130,240);g.strokeRect(W-170,150,130,240);
-  for(let k=0;k<10;k++){g.globalAlpha=(10-k)/12;const u=time-k*.05;g.beginPath();g.arc(W/2+Math.sin(u*1.4)*380,H/2+Math.sin(u*2.6)*170,16-k,0,7);g.fill()}
- }
- g.restore();g.translate(0,dy*.35);
- g.globalAlpha=f;g.textAlign="center";g.textBaseline="middle";g.shadowColor="#000";g.shadowBlur=18;
- g.fillStyle=i===3?s.c:"#f2f0ff";g.font=`700 ${i<2?70:48}px "Chakra Petch",sans-serif`;
- g.fillText(s.lines[i],W/2,H/2+(1-f)*40,W-90);
- g.restore();
-}
-function draw(){
- g.fillStyle="#0a0818";g.fillRect(0,0,960,540);
- if(gpin)games.forEach((s,k)=>{if(Math.abs(k-gpos)<1)panel(k,(k-gpos)*540)});else panel(cur,0);
- $("prog").style.width=time/LEN*100+"%";
-}
-function pick(n){
- cur=n;time=calm?3.6:0;const src=CONFIG.clips[n];
- vid.hidden=!src;cv.hidden=!!src;document.querySelector(".track").style.visibility=$("play").style.visibility=src?"hidden":"";
- if(src){vid.src=src;vid.play().catch(()=>{})}else vid.pause();
- [...$("list").children].forEach((b,i)=>b.setAttribute("aria-current",i===n));
- $("trailer").href="https://www.youtube.com/results?search_query="+encodeURIComponent(games[n].n+" official trailer");
- draw();
-}
-games.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML=`${s.n}<small>${s.m}</small>`;b.onclick=()=>gpin?gGo(i):pick(i);$("list").append(b)});
-const label=()=>$("play").textContent=playing?"Pause":"Play";
-$("play").onclick=()=>{playing=!playing;label()};
-new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
-function loop(ts){const d=Math.min(.05,(ts-last)/1000);last=ts;
- if(playing&&seen&&!cv.hidden){time+=d;if(time>=LEN){gpin?time=0:pick((cur+1)%games.length)}else draw()}
- requestAnimationFrame(loop)}
-label();pick(0);requestAnimationFrame(loop);
-document.fonts.ready.then(draw);
+/* gallery page */
+const S=[["g1","RGB gaming desk","A curved screen, gaming chair and soft wall lighting.","Gaming Chair"],["g2","Console on a desk","A console, controller and monitor make a clean, simple station.","PlayStation 5 (PS5)"],["g3","Multi-screen room","Extra screens keep chat and streams beside your game.","Gaming PC (Custom Build)"],["g4","Living room console","A console and controller ready for couch play.","PlayStation 5 (PS5)"],["g5","Blue light battle station","A wide monitor and chair for long sessions.","Gaming Table"],["g6","Controller close-up","A comfortable controller makes a real difference.","DualSense Controller"]];
+$("shots").innerHTML=S.map((s,i)=>`<button type="button" class="rise" style="--i:${i}" data-shot="${i}" aria-label="${s[1]}"><img class="drift" src="img/p/${s[0]}.jpg" alt="${s[1]}"></button>`).join("");
 
-/* games parallax: page scroll slides between titles */
-const gsec=$("games"),gbox=gsec.querySelector(".pin"),gtravel=()=>gsec.offsetHeight-gbox.offsetHeight;
-let gqueued=false;
-function gframe(){
- gqueued=false;if(!gpin)return;
- const p=Math.min(1,Math.max(0,(hh-gsec.getBoundingClientRect().top)/gtravel()));
- gpos=p*(games.length-1);
- const i=Math.round(gpos);if(i!==cur){const t=time;pick(i);time=t}
- draw();
-}
-function gGo(i){scrollTo({top:gsec.getBoundingClientRect().top+scrollY-hh+i/(games.length-1)*gtravel(),behavior:"smooth"})}
-function glayout(){
- gpin=!calm&&innerHeight>=(innerWidth>940?600:680);
- gsec.classList.toggle("pinned",gpin);
- gsec.style.setProperty("--hh",hh+"px");
- gsec.style.height=gpin?(innerHeight-hh+(games.length-1)*innerHeight*.8)+"px":"";
- gframe();draw();
-}
-addEventListener("scroll",()=>{if(!gqueued){gqueued=true;requestAnimationFrame(gframe)}},{passive:true});
-addEventListener("resize",glayout);
-glayout();
+/* details window: text on the left, picture on the right */
+let reel=0,last_=null;
+function open_(img,tx){last_=document.activeElement;cancelAnimationFrame(reel);$("mimg").innerHTML=img;$("mtx").innerHTML=tx+'<button class="btn sm" type="button" data-close>Close</button>';
+ $("mimg").style.order=2;$("modal").hidden=false;document.documentElement.style.overflow="hidden";paint();$("mtx").querySelector("[data-close]").focus()}
+function close_(){$("modal").hidden=true;cancelAnimationFrame(reel);document.documentElement.style.overflow="";last_&&last_.focus()}
+function playReel(g){const c=$("mimg").querySelector("canvas"),x=c.getContext("2d"),lines=[g[0].toUpperCase(),g[5],"On "+g[2]],t0=performance.now();
+ (function f(now){const t=calm?1:Math.max(0,(now-t0)/1000),i=Math.floor(t/2.8)%3,a=calm?1:Math.min(1,(t%2.8)/.5);
+  x.fillStyle="#0b0a17";x.fillRect(0,0,640,640);const r=x.createRadialGradient(320,320,20,320,320,420);r.addColorStop(0,g[3]);r.addColorStop(1,"#0b0a17");x.fillStyle=r;x.fillRect(0,0,640,640);
+  x.strokeStyle="#ffffff22";x.lineWidth=2;for(let k=0;k<7;k++){x.beginPath();x.arc(320,320,((t*60+k*70)%480),0,7);x.stroke()}
+  x.globalAlpha=a;x.fillStyle="#fff";x.textAlign="center";x.font="800 40px Sora,sans-serif";
+  const words=lines[i].split(" "),rows=[""];words.forEach(w=>{const n=(rows[rows.length-1]+" "+w).trim();x.measureText(n).width>540?rows.push(w):rows[rows.length-1]=n});
+  rows.forEach((s,k)=>x.fillText(s,320,320+(k-(rows.length-1)/2)*52+(1-a)*30));x.globalAlpha=1;
+  if(!calm)reel=requestAnimationFrame(f)})(t0)}
 
-/* hero floor */
-const gc=$("grid"),h=gc.getContext("2d");
-function floor(ts){
- const W=gc.width=gc.clientWidth,H=gc.height=gc.clientHeight,hz=H*.55,o=calm?0:(ts/2200)%1;
- h.strokeStyle="#6a3df0";h.globalAlpha=.4;h.beginPath();
- for(let i=0;i<14;i++){const p=(i+o)/14,y=hz+p*p*(H-hz);h.moveTo(0,y);h.lineTo(W,y)}
- for(let i=-12;i<=12;i++){h.moveTo(W/2+i*W/40,hz);h.lineTo(W/2+i*W/8,H)}
- h.stroke();
- if(!calm)requestAnimationFrame(floor)}
-requestAnimationFrame(floor);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-add],[data-view-p],[data-game],[data-shot],[data-close],[data-go],[data-cat],a[href^='#']");
+ if(e.target===$("modal"))return close_();if(!t)return;const d=t.dataset;
+ if(d.add){picks.has(d.add)?picks.delete(d.add):picks.add(d.add);paint()}
+ else if(d.viewP!==undefined){const p=P[d.viewP];open_(thumb(p),`<span class="tag">${p[1]}</span><h2>${p[0]}</h2><p class="mute">${p[5]}</p>${li(p[6])}<strong>${p[4]||"Ask for price"}</strong>${addBtn(p[0])}`)}
+ else if(d.game!==undefined){const g=G[d.game];open_('<canvas width="640" height="640" role="img" aria-label="Animated game intro"></canvas>',`<span class="tag">${g[2]}</span><h2>${g[0]}</h2><p class="mute">${g[5]}</p><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(g[0]+" official trailer")}">Watch trailer on YouTube</a>${addBtn(g[0]+" disc")}`);playReel(g)}
+ else if(d.shot!==undefined){const s=S[d.shot];open_(`<img src="img/p/${s[0]}.jpg" alt="${s[1]}">`,`<h2>${s[1]}</h2><p class="mute">${s[2]}</p>${addBtn(s[3])}<p class="mute">Adds: ${s[3]}</p>`)}
+ else if("close"in d)close_();
+ else if(d.go){e.preventDefault();location.hash==="#gallery"?quote():(wantQuote=true,location.hash="gallery")}
+ else if(d.cat){pcat=d.cat;$("search").value="";filterP()}
+});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("modal").hidden)close_()});
 
-/* gallery parallax: each picture slides up over the one before, which moves away more slowly */
-const psec=$("photos"),pbox=psec.querySelector(".pin"),figs=[...$("strip").children],two=matchMedia("(min-width:701px)");
-let pgal=false,fq=false;
-const clamp=v=>Math.max(-1,Math.min(1,v));
-function fframe(){
- fq=false;if(calm)return;
- const n=figs.length,pos=pgal?Math.min(1,Math.max(0,(hh-psec.getBoundingClientRect().top)/(psec.offsetHeight-pbox.offsetHeight)))*(n-1):0;
- $("strip").scrollTop=0;
- const H=$("strip").clientHeight;
- figs.forEach((f,i)=>{const frame=f.firstChild,img=frame.firstChild;
-  if(pgal){const d=i-pos;
-   f.style.top=i*14+"px";
-   f.style.transform=d>0?`translateY(${Math.min(1,d)*H}px)`:`scale(${1+Math.max(-5,d)*.035})`;
-   f.style.filter=d<0?`brightness(${1+Math.max(-3,d)*.18})`:"";
-   img.style.transform=`translateY(${-clamp(d)*9}%) scale(1.2)`;f.style.translate="";return}
-  const r=frame.getBoundingClientRect(),d=clamp((r.top+r.height/2-innerHeight/2)/innerHeight);
-  f.style.transform=f.style.filter=f.style.top="";img.style.transform=`translateY(${-d*8}%) scale(1.2)`;
-  f.style.translate=two.matches&&i%2?`0 ${d*40}px`:""})}
-function playout(){
- pgal=!calm&&innerHeight>=600;
- psec.classList.toggle("pinned",pgal);
- psec.style.setProperty("--hh",hh+"px");
- psec.style.height=pgal?(innerHeight-hh+(figs.length-1)*innerHeight*.7)+"px":"";
- fframe();
-}
-addEventListener("scroll",()=>{if(!fq){fq=true;requestAnimationFrame(fframe)}},{passive:true});
-addEventListener("resize",playout);
-playout();
+/* pages */
+let wantQuote=false;
+function quote(){$("form").scrollIntoView({behavior:calm?"auto":"smooth"});$("name").focus({preventScroll:true})}
+function route(){const v=document.querySelector(`[data-view="${location.hash.slice(1)}"]`)?location.hash.slice(1):"home";
+ if(!$("modal").hidden)close_();
+ document.querySelectorAll("[data-view]").forEach(x=>x.hidden=x.dataset.view!==v);
+ document.querySelectorAll(".links a").forEach(a=>a.hash==="#"+v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ scrollTo({top:0,behavior:"instant"});paint();scroll_();
+ if(wantQuote){wantQuote=false;setTimeout(quote,60)}}
+addEventListener("hashchange",route);
+
+/* up-and-down parallax */
+function scroll_(){if(calm)return;
+ document.querySelectorAll(".par").forEach(x=>x.style.translate=`0 ${Math.min(scrollY,600)*.22}px`);
+ document.querySelectorAll(".drift").forEach(x=>{const r=x.parentElement.getBoundingClientRect();if(!r.height)return;const d=Math.max(-1,Math.min(1,(r.top+r.height/2-innerHeight/2)/innerHeight));x.style.translate=`0 ${-d*6}%`})}
+let q=false;addEventListener("scroll",()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;scroll_()})}},{passive:true});
+const hh=()=>document.documentElement.style.setProperty("--hh",document.querySelector("header").offsetHeight+"px");addEventListener("resize",hh);
+
+/* floating particles on the home banner */
+const dc=$("dust"),dx=dc.getContext("2d"),dots=Array.from({length:40},()=>[Math.random(),Math.random(),Math.random()*2+.6,Math.random()*.03+.01]);
+function dust(t){const w=dc.clientWidth,h=dc.clientHeight;if(w){if(dc.width!==w){dc.width=w;dc.height=h}dx.clearRect(0,0,w,h);dx.fillStyle="#c4a1ff";
+ dots.forEach(([x,y,r,s])=>{const yy=(y-(t/1000)*s)%1;dx.globalAlpha=.55;dx.beginPath();dx.arc(x*w,(yy<0?yy+1:yy)*h,r,0,7);dx.fill()})}
+ if(!calm)requestAnimationFrame(dust)}
+requestAnimationFrame(dust);
 
 /* contact */
-$("waText").textContent=CONFIG.whatsapp?"+"+CONFIG.whatsapp:"number to be added";
-$("mailText").textContent=CONFIG.email||"address to be added";
-function copy(text,done){const fail=()=>$("note").textContent="Copy didn't work. Select and copy this: "+text;
- navigator.clipboard?navigator.clipboard.writeText(text).then(()=>$("note").textContent=done,fail):fail()}
-document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const v=b.dataset.copy==="wa"?CONFIG.whatsapp:CONFIG.email;v?copy(v,"Copied."):$("note").textContent="This contact hasn't been added yet."});
-$("form").onsubmit=e=>{e.preventDefault();
- const wa=(e.submitter?.value||"wa")==="wa";
- const text=`Hello, I'm ${$("name").value}.\nAbout: ${$("topic").value}`+(picks.size?`\nProducts: ${[...picks].join(", ")}`:"")+($("phone").value?`\nPhone: ${$("phone").value}`:"")+($("msg").value?`\n${$("msg").value}`:"");
+$("waText").textContent=CONFIG.whatsapp?"+"+CONFIG.whatsapp:"to be added";
+$("mailText").textContent=CONFIG.email||"to be added";
+$("form").onsubmit=e=>{e.preventDefault();const wa=e.submitter?.value==="wa";
+ const text=`Hello, I'm ${$("name").value} (${$("email").value}).`+(picks.size?`\nProducts: ${[...picks].join(", ")}`:"")+($("msg").value?`\n${$("msg").value}`:"");
  const to=wa?CONFIG.whatsapp:CONFIG.email;
- const url=wa?`https://wa.me/${to}?text=${encodeURIComponent(text)}`:`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=${encodeURIComponent("Enquiry: "+$("topic").value)}&body=${encodeURIComponent(text)}`;
- const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.className="btn main";a.textContent=wa?"Open WhatsApp":"Open Gmail";
- $("note").replaceChildren("Your message is ready. Tap the button, then press send there."+(to?"":" Our contact isn't added yet, so you'll need to choose the recipient."),document.createElement("br"),a);
-};
+ const a=document.createElement("a");a.target="_blank";a.rel="noopener";a.className="btn fill";a.textContent=wa?"Open WhatsApp":"Open Gmail";
+ a.href=wa?`https://wa.me/${to}?text=${encodeURIComponent(text)}`:`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(to)}&su=Enquiry&body=${encodeURIComponent(text)}`;
+ $("note").replaceChildren("Your message is ready. Tap the button, then press send there."+(to?"":" Our contact isn't added yet, so you'll need to choose the recipient."),document.createElement("br"),a)};
+
+hh();showGuide(0);route();
 </script>
 
 </body></html>
